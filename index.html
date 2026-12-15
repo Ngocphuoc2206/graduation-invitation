@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Chapter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    
+    <section id="welcome" class="welcome"
+             aria-label="Mở thiệp mời">
+    
+        <p class="subtitle">THE LAST CHAPTER</p>
+    
+        <h1>You're invited</h1>
+    
+        <div class="welcome-guest">
+    
+            <p>Dành riêng cho</p>
+    
+            <h2 id="welcomeGuest">Bạn</h2>
+    
+        </div>
+    
+        <button class="envelope"
+                id="openButton"
+                type="button"
+                aria-label="Mở thiệp mời">
+    
+            <span class="letter">
+                <strong>Graduation Day</strong>
+                <span>Class of 2027</span>
+            </span>
+    
+            <span class="envelope-front"></span>
+    
+            <span class="envelope-flap"></span>
+    
+            <span class="seal">♡</span>
+    
+        </button>
+    
+        <p class="hint">
+            Nhấn vào phong thư để mở thiệp
+        </p>
+    
+    </section>
+    
+
+<main id="invitation" hidden>
+    <!-- NHẠC NỀN -->
+
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="assets/music/background.mp3"
+                type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton"
+            class="music-button"
+            type="button"
+            aria-label="Bật nhạc nền"
+            aria-pressed="false">
+
+        <span class="music-icon">♫</span>
+
+    </button>
+
+    <!-- PHẦN 1: TRANG BÌA -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">THE LAST CHAPTER</p>
+
+            <h1 tabindex="-1">
+                Finally,<br>
+                <i>I made it!</i>
+            </h1>
+
+            <h2 class="graduate-name">Your Name</h2>
+
+            <p class="eyebrow">CLASS OF 2027</p>
+
+            <p class="hero-message">
+                Khép lại một hành trình,
+                mở ra một chương mới.
+            </p>
+
+            <a href="#event" class="primary-button">
+                Xem lời mời ↓
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="assets/images/portrait.jpg"
+                 alt="Ảnh chân dung tốt nghiệp"
+                 loading="lazy">
+        </div>
+    </header>
+
+
+    <!-- PHẦN 2: LỜI MỜI -->
+    <section class="invite-section invitation-letter">
+
+        <p class="eyebrow">DEAR MY FRIENDS</p>
+
+        <h2>Trân trọng kính mời</h2>
+
+        <p class="guest-name" id="guestName">
+            Bạn và những người thân yêu
+        </p>
+
+        <p>
+            Sau những năm tháng học tập và trưởng thành,
+            cuối cùng mình cũng đã đến được một cột mốc
+            thật đặc biệt trong cuộc đời.
+        </p>
+
+        <p>
+            Mình rất mong bạn sẽ có mặt trong ngày hôm ấy,
+            để cùng mình lưu giữ những khoảnh khắc
+            đáng nhớ của thanh xuân.
+        </p>
+
+    </section>
+
+
+    <!-- PHẦN 3: THÔNG TIN BUỔI LỄ -->
+    <section class="invite-section event-section" id="event">
+
+        <p class="eyebrow">GRADUATION DAY</p>
+
+        <h2>Save the Date</h2>
+
+        
+        <!-- ĐỒNG HỒ ĐẾM NGƯỢC -->
+        
+        <p class="countdown-heading">
+            The big day is coming!
+        </p>
+        
+        <div class="countdown">
+        
+            <div class="countdown-item">
+                <span id="days">00</span>
+                <small>Ngày</small>
+            </div>
+        
+            <div class="countdown-item">
+                <span id="hours">00</span>
+                <small>Giờ</small>
+            </div>
+        
+            <div class="countdown-item">
+                <span id="minutes">00</span>
+                <small>Phút</small>
+            </div>
+        
+            <div class="countdown-item">
+                <span id="seconds">00</span>
+                <small>Giây</small>
+            </div>
+        
+        </div>
+        
+        <p id="countdown-message">
+            Cùng đếm ngược đến ngày đặc biệt nhé!
+        </p>
+        
+
+        <div class="event-details">
+
+            <div class="event-item">
+                <span>THỜI GIAN</span>
+                <h3>Ngày ... tháng ...</h3>
+                <p>... giờ ... phút</p>
+            </div>
+
+            <div class="event-item">
+                <span>ĐỊA ĐIỂM</span>
+                <h3>Tên trường đại học</h3>
+                <p>Địa chỉ cụ thể</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHẦN 4: ALBUM KỶ NIỆM -->
+    <section class="invite-section memories-section">
+
+        <p class="eyebrow">THROUGH THE YEARS</p>
+
+        <h2>Our Memories</h2>
+
+        <div class="gallery">
+
+            <figure>
+                <img src="assets/images/memory-1.jpg"
+                     alt="Kỷ niệm thời đại học"
+                     loading="lazy">
+                <figcaption>Where it all began</figcaption>
+            </figure>
+
+            <figure>
+                <img src="assets/images/memory-2.jpg"
+                     alt="Kỷ niệm với bạn bè"
+                     loading="lazy">
+                <figcaption>Better together</figcaption>
+            </figure>
+
+            <figure>
+                <img src="assets/images/memory-3.jpg"
+                     alt="Khoảnh khắc đáng nhớ"
+                     loading="lazy">
+                <figcaption>A chapter to remember</figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHẦN 5: LỜI CẢM ƠN -->
+    <footer class="invite-section thank-you">
+
+        <h2>See you there!</h2>
+
+        <p>
+            Cảm ơn vì đã trở thành một phần
+            trong hành trình thanh xuân của mình.
+        </p>
+
+        <p class="signature">With love, Your Name ♡</p>
+
+        <button class="back-button" id="backButton">
+            Đóng thiệp
+        </button>
+
+        
+        <!-- PHẦN RSVP -->
+        
+        <section class="invite-section rsvp-section" id="rsvp">
+        
+            <p class="eyebrow">RSVP & GUESTBOOK</p>
+        
+            <h2>Will you be there?</h2>
+        
+            <p>
+                Sự hiện diện của bạn là món quà
+                tuyệt vời nhất dành cho mình.
+            </p>
+        
+            <iframe id="rsvpFrame"
+                    class="rsvp-frame"
+                    title="Biểu mẫu xác nhận tham dự"
+                    loading="lazy"
+                    hidden>
+            </iframe>
+        
+            <p id="rsvpSetupMessage">
+                Biểu mẫu đang được thiết lập.
+            </p>
+        
+            <a id="rsvpLink"
+               target="_blank"
+               rel="noopener"
+               hidden>
+        
+                Mở biểu mẫu trong tab mới
+        
+            </a>
+        
+        </section>
+        
+
+    </footer>
+
+</main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
