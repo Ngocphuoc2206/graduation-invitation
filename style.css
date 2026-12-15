@@ -23,6 +23,17 @@ body {
     margin: 0;
     background: var(--background);
     color: var(--burgundy);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Giữ nét chữ trang trí cho các tiêu đề tiếng Anh. */
+.welcome h1,
+.letter strong,
+.hero h1,
+.event-section h2,
+.memories-section h2,
+.thank-you h2,
+.rsvp-section h2 {
     font-family: Georgia, 'Times New Roman', serif;
 }
 
@@ -70,7 +81,10 @@ a:focus-visible {
 
 .hint {
     margin-top: 35px;
-    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: normal;
     color: var(--text-secondary);
 }
 
@@ -564,18 +578,27 @@ a:focus-visible {
 @media (max-width: 768px) {
 
     .welcome {
-        padding: 50px 24px;
+        min-height: 100svh;
+        padding: clamp(24px, 5vh, 44px) 20px;
     }
 
     .welcome h1 {
-        margin-bottom: 55px;
+        margin: 12px 0 18px;
+    }
+
+    .envelope {
+        width: min(280px, 82vw);
+    }
+
+    .hint {
+        margin-top: 24px;
     }
 
     .hero {
         grid-template-columns: 1fr;
         min-height: auto;
-        padding: 60px 24px 40px;
-        gap: 35px;
+        padding: 48px 20px 56px;
+        gap: 28px;
     }
 
     .hero-content {
@@ -584,17 +607,34 @@ a:focus-visible {
     }
 
     .hero h1 {
-        font-size: clamp(48px, 11vw, 70px);
+        font-size: clamp(44px, 10vw, 68px);
+        margin: 16px 0 22px;
+    }
+
+    .graduate-name {
+        margin: 14px 0;
+    }
+
+    .hero-message {
+        margin: 16px 0;
+    }
+
+    .primary-button {
+        margin-top: 10px;
     }
 
     .hero-image {
         width: 100%;
-        max-width: 420px;
+        max-width: 340px;
         margin: auto;
     }
 
     .invite-section {
-        padding: 60px 24px;
+        padding: 64px 20px;
+    }
+
+    .invite-section h2 {
+        margin: 14px 0 24px;
     }
 
     .event-details {
@@ -609,7 +649,7 @@ a:focus-visible {
 
     .gallery {
         grid-template-columns: 1fr;
-        max-width: 380px;
+        max-width: 340px;
         gap: 25px;
     }
 
@@ -623,6 +663,10 @@ a:focus-visible {
 
     .invitation-letter p {
         font-size: 16px;
+    }
+
+    .thank-you {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom));
     }
 }
 
@@ -760,8 +804,8 @@ a:focus-visible {
     .music-button {
         width: 50px;
         height: 50px;
-        bottom: 18px;
-        right: 18px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        right: calc(16px + env(safe-area-inset-right));
     }
 
 }
@@ -832,18 +876,20 @@ a:focus-visible {
 
 /* Đếm ngược trên điện thoại */
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
 
     .countdown {
-        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 340px;
     }
 
     .countdown-item {
-        padding: 15px 3px;
+        padding: 16px 8px;
     }
 
     .countdown-item small {
-        font-size: 10px;
+        font-size: 11px;
     }
 }
 
@@ -891,7 +937,7 @@ a:focus-visible {
 @media (max-width: 768px) {
 
     .welcome-guest {
-        margin-bottom: 65px;
+        margin-bottom: clamp(24px, 5vh, 44px);
     }
 
     .welcome-guest h2 {
@@ -932,7 +978,7 @@ a:focus-visible {
 @media (max-width: 768px) {
 
     .rsvp-frame {
-        height: 600px;
+        height: clamp(500px, 75dvh, 660px);
     }
 
 }
