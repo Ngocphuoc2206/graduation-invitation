@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Last Chapter</title>
+    <title>Thiệp mời tốt nghiệp | Trầm Ngọc Phước</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,7 +34,7 @@
     
             <span class="letter">
                 <strong>Graduation Day</strong>
-                <span>Class of 2027</span>
+                <span>Class of 2026</span>
             </span>
     
             <span class="envelope-front"></span>
@@ -41,6 +42,11 @@
             <span class="envelope-flap"></span>
     
             <span class="seal">♡</span>
+
+            <span class="envelope-sparkles" aria-hidden="true">
+                <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+                <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+            </span>
     
         </button>
     
@@ -55,7 +61,7 @@
     <!-- NHẠC NỀN -->
 
     <audio id="backgroundMusic" loop preload="none">
-        <source src="assets/music/background.mp3"
+        <source src="assets/music/the_mountain-graduation-610142.mp3"
                 type="audio/mpeg">
     </audio>
 
@@ -63,7 +69,8 @@
             class="music-button"
             type="button"
             aria-label="Bật nhạc nền"
-            aria-pressed="false">
+            aria-pressed="false"
+            hidden>
 
         <span class="music-icon">♫</span>
 
@@ -79,9 +86,11 @@
                 <i>I made it!</i>
             </h1>
 
-            <h2 class="graduate-name">Your Name</h2>
+            <h2 class="graduate-name">Trầm Ngọc Phước (Cu Năm)</h2>
 
-            <p class="eyebrow">CLASS OF 2027</p>
+            <p class="eyebrow">CLASS OF 2026</p>
+
+            <p class="hero-date"><span>27</span><span>THÁNG 12 · 2026</span></p>
 
             <p class="hero-message">
                 Khép lại một hành trình,
@@ -89,14 +98,16 @@
             </p>
 
             <a href="#event" class="primary-button">
-                Xem lời mời ↓
+                Xem thông tin buổi lễ ↓
             </a>
         </div>
 
         <div class="hero-image">
-            <img src="assets/images/portrait.jpg"
-                 alt="Ảnh chân dung tốt nghiệp"
-                 loading="lazy">
+            <img src="assets/images/portail.jpg"
+                 alt="Ảnh tốt nghiệp của Trầm Ngọc Phước"
+                 loading="eager"
+                 fetchpriority="high">
+            <span class="photo-caption">A day to remember · 2026</span>
         </div>
     </header>
 
@@ -104,25 +115,28 @@
     <!-- PHẦN 2: LỜI MỜI -->
     <section class="invite-section invitation-letter">
 
-        <p class="eyebrow">DEAR MY FRIENDS</p>
+        <div class="letter-card">
 
-        <h2>Trân trọng kính mời</h2>
+        <p class="eyebrow">A NOTE FOR YOU</p>
+
+        <h2>Mình mời bạn đến chung vui</h2>
 
         <p class="guest-name" id="guestName">
             Bạn và những người thân yêu
         </p>
 
         <p>
-            Sau những năm tháng học tập và trưởng thành,
-            cuối cùng mình cũng đã đến được một cột mốc
-            thật đặc biệt trong cuộc đời.
+            Vậy là mình sắp khép lại những năm tháng đại học
+            và bước sang một chương mới.
         </p>
 
         <p>
-            Mình rất mong bạn sẽ có mặt trong ngày hôm ấy,
-            để cùng mình lưu giữ những khoảnh khắc
-            đáng nhớ của thanh xuân.
+            Mình sẽ rất vui nếu bạn đến chung vui và cùng mình
+            lưu lại vài khoảnh khắc đẹp. Nếu sắp xếp được,
+            bạn xác nhận giúp mình ở cuối thiệp nhé.
         </p>
+
+        </div>
 
     </section>
 
@@ -132,13 +146,13 @@
 
         <p class="eyebrow">GRADUATION DAY</p>
 
-        <h2>Save the Date</h2>
+        <h2>Ngày lễ tốt nghiệp</h2>
 
         
         <!-- ĐỒNG HỒ ĐẾM NGƯỢC -->
         
         <p class="countdown-heading">
-            The big day is coming!
+            Ngày đặc biệt đang đến gần!
         </p>
         
         <div class="countdown">
@@ -174,27 +188,44 @@
 
             <div class="event-item">
                 <span>THỜI GIAN</span>
-                <h3>Ngày ... tháng ...</h3>
-                <p>... giờ ... phút</p>
+                <h3><time id="eventDate" datetime="2026-12-27T14:30:00+07:00">Chủ Nhật, 27 tháng 12 năm 2026</time></h3>
+                <p>14:30–<time id="eventEnd" datetime="2026-12-27T16:00:00+07:00">16:00</time> (giờ Việt Nam)</p>
+                <a id="calendarLink"
+                   class="calendar-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Lưu vào Google Calendar ↗
+                </a>
             </div>
 
             <div class="event-item">
                 <span>ĐỊA ĐIỂM</span>
-                <h3>Tên trường đại học</h3>
-                <p>Địa chỉ cụ thể</p>
+                <h3>Trường Đại học Giao thông vận tải TP.HCM</h3>
+                <p>02 Võ Oanh, Thạnh Mỹ Tây, Hồ Chí Minh</p>
+                <p>Từ cổng sau trường, đi thêm khoảng 200 m là tới bãi đậu xe.</p>
+                <a class="map-link"
+                   href="https://maps.app.goo.gl/m8u3jjDAQgYg5PpV8"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Mở bản đồ ↗
+                </a>
             </div>
 
         </div>
+
+        <a href="#rsvp" class="event-rsvp-button">
+            Xác nhận tham dự ↓
+        </a>
 
     </section>
 
 
     <!-- PHẦN 4: ALBUM KỶ NIỆM -->
-    <section class="invite-section memories-section">
+    <section class="invite-section memories-section" hidden>
 
         <p class="eyebrow">THROUGH THE YEARS</p>
 
-        <h2>Our Memories</h2>
+        <h2>Kỷ niệm thanh xuân</h2>
 
         <div class="gallery">
 
@@ -202,21 +233,21 @@
                 <img src="assets/images/memory-1.jpg"
                      alt="Kỷ niệm thời đại học"
                      loading="lazy">
-                <figcaption>Where it all began</figcaption>
+                <figcaption>Những ngày đầu trên giảng đường</figcaption>
             </figure>
 
             <figure>
                 <img src="assets/images/memory-2.jpg"
                      alt="Kỷ niệm với bạn bè"
                      loading="lazy">
-                <figcaption>Better together</figcaption>
+                <figcaption>Có bạn bè, hành trình vui hơn</figcaption>
             </figure>
 
             <figure>
                 <img src="assets/images/memory-3.jpg"
                      alt="Khoảnh khắc đáng nhớ"
                      loading="lazy">
-                <figcaption>A chapter to remember</figcaption>
+                <figcaption>Một chương thanh xuân đáng nhớ</figcaption>
             </figure>
 
         </div>
@@ -227,13 +258,18 @@
     <!-- PHẦN 5: RSVP -->
     <section class="invite-section rsvp-section" id="rsvp">
 
-        <p class="eyebrow">RSVP & GUESTBOOK</p>
+        <p class="eyebrow">XÁC NHẬN THAM DỰ</p>
 
-        <h2>Will you be there?</h2>
+        <h2>Bạn đến chung vui nhé?</h2>
 
         <p>
-            Sự hiện diện của bạn là món quà
-            tuyệt vời nhất dành cho mình.
+            Để mình chuẩn bị chu đáo hơn, bạn xác nhận giúp mình
+            trước ngày 23/12/2026 nhé.
+        </p>
+
+        <p>
+            Nếu không thể tham dự, bạn cứ để lại đôi lời nhắn
+            để mình lưu làm kỷ niệm nhé.
         </p>
 
         <iframe id="rsvpFrame"
@@ -247,12 +283,16 @@
             Biểu mẫu đang được thiết lập.
         </p>
 
+        <p class="rsvp-mobile-note">
+            Trên điện thoại, mở biểu mẫu ở tab mới để nhập và gửi phản hồi dễ hơn.
+        </p>
+
         <a id="rsvpLink"
            target="_blank"
            rel="noopener"
            hidden>
 
-            Mở biểu mẫu trong tab mới
+            Mở biểu mẫu xác nhận ↗
 
         </a>
 
@@ -261,14 +301,14 @@
     <!-- PHẦN 6: LỜI CẢM ƠN -->
     <footer class="invite-section thank-you">
 
-        <h2>See you there!</h2>
+        <h2>Hẹn gặp bạn nhé!</h2>
 
         <p>
             Cảm ơn vì đã trở thành một phần
             trong hành trình thanh xuân của mình.
         </p>
 
-        <p class="signature">With love, Your Name ♡</p>
+        <p class="signature">Thân mến, Trầm Ngọc Phước (Cu Năm) ♡</p>
 
         <button class="back-button" id="backButton">
             Đóng thiệp

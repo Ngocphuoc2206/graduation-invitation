@@ -10,12 +10,16 @@ const welcome = document.getElementById("welcome");
 const invitation = document.getElementById("invitation");
 
 const sections = document.querySelectorAll(".invite-section");
+const revealDetails = document.querySelectorAll(
+    ".letter-card, .event-item, .rsvp-section h2, .thank-you h2"
+);
 
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
 let isOpening = false;
+let isClosing = false;
 let revealObserver = null;
 
 
@@ -91,6 +95,15 @@ function initializeScrollAnimation() {
 
     });
 
+    revealDetails.forEach(function (detail) {
+
+        detail.classList.remove("visible");
+        detail.classList.add("detail-reveal");
+
+        revealObserver.observe(detail);
+
+    });
+
 }
 
 
@@ -157,50 +170,72 @@ openButton.addEventListener("click", function () {
 
 backButton.addEventListener("click", function () {
 
+    if (isClosing) return;
+
+    isClosing = true;
     stopMusic();
 
-    // Dừng theo dõi hiệu ứng cuộn trang
+    // Làm mờ nội dung thiệp trước khi hiện lại phong thư
 
-    if (revealObserver) {
+    invitation.classList.add("is-closing");
 
-        revealObserver.disconnect();
-        revealObserver = null;
+    setTimeout(function () {
 
-    }
+        if (revealObserver) {
+            revealObserver.disconnect();
+            revealObserver = null;
+        }
 
-    // Khôi phục trạng thái các phần nội dung
+        sections.forEach(function (section) {
+            section.classList.remove("reveal", "visible");
+        });
 
-    sections.forEach(function (section) {
+        revealDetails.forEach(function (detail) {
+            detail.classList.remove("detail-reveal", "visible");
+        });
 
-        section.classList.remove("reveal");
-        section.classList.remove("visible");
+        invitation.hidden = true;
+        invitation.classList.remove("is-closing");
+        welcome.hidden = false;
+        scrollToTop();
 
-    });
+        function finishClosing() {
+            isOpening = false;
+            isClosing = false;
+            openButton.focus({ preventScroll: true });
+        }
 
-    // Ẩn nội dung thiệp
+        if (reducedMotion) {
+            welcome.classList.remove("fade-out");
+            openButton.classList.remove("open", "closing");
+            finishClosing();
+            return;
+        }
 
-    invitation.hidden = true;
+        // Áp dụng trạng thái phong bì đang mở trước khi chạy chuyển động đóng
 
-    // Hiển thị lại phong thư
+        openButton.getBoundingClientRect();
 
-    welcome.hidden = false;
+        // Lá thư trượt xuống trong khi nắp vẫn đang mở
 
-    welcome.classList.remove("fade-out");
-    openButton.classList.remove("open");
+        openButton.classList.add("closing");
 
-    // Cho phép mở thiệp lại
+        requestAnimationFrame(function () {
+            welcome.classList.remove("fade-out");
 
-    isOpening = false;
+            setTimeout(function () {
+                // Sau khi lá thư vào trong, nắp phong bì khép lại
+                openButton.classList.remove("open");
 
-    // Cuộn về đầu trang
+                setTimeout(function () {
+                    // Dấu niêm phong xuất hiện khi nắp đã đóng
+                    openButton.classList.remove("closing");
+                    setTimeout(finishClosing, 300);
+                }, 650);
+            }, 750);
+        });
 
-    scrollToTop();
-
-    // Đưa focus về phong thư
-
-    openButton.focus({
-        preventScroll: true
-    });
+    }, reducedMotion ? 0 : 400);
 
 });
 
@@ -249,9 +284,12 @@ function updateMusicButton() {
 
 function startMusic() {
 
-    backgroundMusic.play().catch(function (error) {
+    backgroundMusic.play().then(function () {
+        musicButton.hidden = false;
+    }).catch(function (error) {
 
         console.log("Không thể phát nhạc:", error);
+        musicButton.hidden = true;
 
         updateMusicButton();
 
@@ -303,12 +341,39 @@ musicButton.addEventListener("click", function () {
    7. ĐỒNG HỒ ĐẾM NGƯỢC
 ======================================== */
 
-// NGÀY TỐT NGHIỆP MẪU
-// Thay bằng thời gian tổ chức thực tế của bạn
+// Lấy cùng mốc thời gian đang hiển thị trên thiệp
 
 const graduationDate = new Date(
-    "2026-12-27T15:00:00+07:00"
+    document.getElementById("eventDate").dateTime
 ).getTime();
+
+const eventEnd = new Date(
+    document.getElementById("eventEnd").dateTime
+);
+
+const calendarLink = document.getElementById("calendarLink");
+const calendarUrl = new URL("https://calendar.google.com/calendar/r/eventedit");
+const calendarDate = (date) => date.toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}Z$/, "Z");
+
+calendarUrl.searchParams.set("action", "TEMPLATE");
+calendarUrl.searchParams.set("text", "Lễ tốt nghiệp của Trầm Ngọc Phước (Cu Năm)");
+calendarUrl.searchParams.set(
+    "dates",
+    `${calendarDate(new Date(graduationDate))}/${calendarDate(eventEnd)}`
+);
+calendarUrl.searchParams.set("stz", "Asia/Ho_Chi_Minh");
+calendarUrl.searchParams.set("etz", "Asia/Ho_Chi_Minh");
+calendarUrl.searchParams.set(
+    "location",
+    "Trường Đại học Giao thông vận tải TP.HCM, 02 Võ Oanh, Thạnh Mỹ Tây, Hồ Chí Minh"
+);
+calendarUrl.searchParams.set(
+    "details",
+    "Lễ tốt nghiệp của Trầm Ngọc Phước (Cu Năm). Từ cổng sau trường, đi thêm khoảng 200 m là tới bãi đậu xe."
+);
+calendarLink.href = calendarUrl.toString();
 
 const daysElement = document.getElementById("days");
 const hoursElement = document.getElementById("hours");
